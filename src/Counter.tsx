@@ -41,13 +41,13 @@ export default function Counter() {
   useEffect(() => {
     setIsSaving(true);
     const saveTimeout = setTimeout(() => {
-        localStorage.setItem("count", count.toString())
-    },500)
-    setIsSaving(false);
+      localStorage.setItem("count", count.toString());
+      setIsSaving(false);
+    }, 500);
 
-    return() => {
-        clearTimeout(saveTimeout);
-    }
+    return () => {
+      clearTimeout(saveTimeout);
+    };
   }, [count]);
 
   //history list
@@ -94,7 +94,7 @@ export default function Counter() {
           onChange={changeStepValue}
           min="1"
         />
-        <p>Loading...</p>
+        {isSaving ? <p>saving to local storage</p> : <p>Changes saved.</p>}
         <div>
           Count History:
           <ul>{historyList()}</ul>
