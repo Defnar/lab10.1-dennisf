@@ -12,7 +12,6 @@ export default function Counter() {
   const [stepValue, setStepValue] = useState<number>(1);
 
   const [isSaving, setIsSaving] = useState<boolean>(false);
-  
 
   //change the count
   const changeCount = (stepDirection: StepDirection): void => {
@@ -27,23 +26,29 @@ export default function Counter() {
   };
 
   //change step value
-  const changeStepValue = (event: React.ChangeEvent<HTMLInputElement>): void => {
+  const changeStepValue = (
+    event: React.ChangeEvent<HTMLInputElement>
+  ): void => {
     setStepValue(Number(event.target.value));
   };
 
   //update history
   useEffect(() => {
     setHistory((history) => [...history, count]);
-    
+
     localStorage.setItem("count", count.toString());
-
   }, [count]);
-
 
   //history list
   const historyList = () => {
-    return history.map(item => <li key={item}>{item}</li>)
-  }
+    return history.map((item) => <li key={item}>{item}</li>);
+  };
+
+  //rest page
+  const reset = () => {
+    setHistory([]);
+    setCount(0);
+  };
 
   return (
     <>
@@ -54,18 +59,23 @@ export default function Counter() {
       <div>
         <button onClick={() => changeCount("decrease")}>Decrement</button>
         <button onClick={() => changeCount("increase")}>Increment</button>
-        <button>Reset</button>
+        <button onClick={reset}>Reset</button>
       </div>
-        <p>step value: </p>
-        <input type="number" value={stepValue} onChange={changeStepValue}  min="1" />
-        <p>Loading...</p>
+      <p>step value: </p>
+      <input
+        type="number"
+        value={stepValue}
+        onChange={changeStepValue}
+        min="1"
+      />
+      <p>Loading...</p>
       <div>
         Count History:
-        <ul>
-            {historyList()}
-        </ul>
+        <ul>{historyList()}</ul>
       </div>
-      <footer><p>Use ArrowUp to increment and ArrowDown to decrement</p></footer>
+      <footer>
+        <p>Use ArrowUp to increment and ArrowDown to decrement</p>
+      </footer>
     </>
   );
 }
