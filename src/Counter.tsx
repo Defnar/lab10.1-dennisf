@@ -11,6 +11,9 @@ export default function Counter() {
 
   const [stepValue, setStepValue] = useState<number>(1);
 
+  const [isSaving, setIsSaving] = useState<boolean>(false);
+  
+
   //change the count
   const changeCount = (stepDirection: StepDirection): void => {
     switch (stepDirection) {
@@ -24,15 +27,8 @@ export default function Counter() {
   };
 
   //change step value
-  const changeStepValue = (stepDirection: StepDirection) => {
-    switch (stepDirection) {
-      case "increase":
-        setStepValue((step) => ++step);
-        return;
-      case "decrease":
-        if (stepValue > 1) setStepValue((step) => --step);
-        return;
-    }
+  const changeStepValue = (event: React.ChangeEvent<HTMLInputElement>): void => {
+    setStepValue(Number(event.target.value));
   };
 
   //update history
@@ -54,7 +50,8 @@ export default function Counter() {
         <button onClick={() => changeCount("increase")}>Increment</button>
         <button>Reset</button>
       </div>
-        <p>step value: {stepValue}</p>
+        <p>step value: </p>
+        <input type="number" value={stepValue} onChange={changeStepValue}  min="1" />
         <p>Loading...</p>
       <div>
         Count History:
