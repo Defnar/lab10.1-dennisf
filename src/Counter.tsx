@@ -61,6 +61,10 @@ export default function Counter() {
     setCount(0);
   };
 
+  const preventArrowKey = (e: KeyboardEvent) => {
+    if (e.key === "ArrowUp" || e.key === "ArrowDown") e.preventDefault();
+  };
+
   //add event listener for arrow key
   useEffect(() => {
     const handleArrowKey = (e: KeyboardEvent) => {
@@ -91,6 +95,7 @@ export default function Counter() {
         <input
           type="number"
           value={stepValue}
+          onKeyDown={preventArrowKey}
           onChange={changeStepValue}
           min="1"
         />
