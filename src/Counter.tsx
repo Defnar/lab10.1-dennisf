@@ -40,8 +40,14 @@ export default function Counter() {
   //save to local storage
   useEffect(() => {
     setIsSaving(true);
-    localStorage.setItem("count", count.toString());
+    const saveTimeout = setTimeout(() => {
+        localStorage.setItem("count", count.toString())
+    },500)
     setIsSaving(false);
+
+    return() => {
+        clearTimeout(saveTimeout);
+    }
   }, [count]);
 
   //history list
