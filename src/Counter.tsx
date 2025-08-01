@@ -38,6 +38,7 @@ export default function Counter() {
   //update history
   useEffect(() => {
     setHistory((history) => [...history, count]);
+    
     localStorage.setItem("count", count.toString());
 
   }, [count]);
@@ -49,8 +50,8 @@ export default function Counter() {
         <p>Current Count: {count}</p>
       </div>
       <div>
-        <button>Decrement</button>
-        <button>Increment</button>
+        <button onClick={() => changeCount("decrease")}>Decrement</button>
+        <button onClick={() => changeCount("increase")}>Increment</button>
         <button>Reset</button>
       </div>
         <p>step value: {stepValue}</p>
