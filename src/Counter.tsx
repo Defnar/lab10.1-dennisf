@@ -3,7 +3,9 @@ import { useEffect, useState } from "react";
 type StepDirection = "increase" | "decrease";
 
 export default function Counter() {
-  const [count, setCount] = useState<number>(0);
+  const [count, setCount] = useState<number>(
+    Number(localStorage.getItem("count")) || 0
+  );
 
   const [history, setHistory] = useState<number[]>([0]);
 
@@ -36,6 +38,8 @@ export default function Counter() {
   //update history
   useEffect(() => {
     setHistory((history) => [...history, count]);
+    localStorage.setItem("count", count.toString());
+
   }, [count]);
 
   return (
@@ -49,9 +53,8 @@ export default function Counter() {
         <button>Increment</button>
         <button>Reset</button>
       </div>
-      <div>
+        <p>step value: {stepValue}</p>
         <p>Loading...</p>
-      </div>
       <div>
         Count History:
       </div>
