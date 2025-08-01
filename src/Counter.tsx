@@ -7,7 +7,7 @@ export default function Counter() {
     Number(localStorage.getItem("count")) || 0
   );
 
-  const [history, setHistory] = useState<number[]>([0]);
+  const [history, setHistory] = useState<number[]>([]);
 
   const [stepValue, setStepValue] = useState<number>(1);
 
@@ -35,13 +35,18 @@ export default function Counter() {
   //update history
   useEffect(() => {
     setHistory((history) => [...history, count]);
+  }, [count]);
 
+  //save to local storage
+  useEffect(() => {
+    setIsSaving(true);
     localStorage.setItem("count", count.toString());
+    setIsSaving(false);
   }, [count]);
 
   //history list
   const historyList = () => {
-    return history.map((item) => <li key={item}>{item}</li>);
+    return history.map((item) => <li>{item}</li>);
   };
 
   //rest page
@@ -50,32 +55,48 @@ export default function Counter() {
     setCount(0);
   };
 
+  //add event listener for arrow key
+  useEffect(() => {
+    const handleArrowKey = (e: KeyboardEvent) => {
+      if (e.key === "ArrowUp") changeCount("increase");
+      else if (e.key === "ArrowDown") changeCount("decrease");
+    };
+
+    document.addEventListener("keydown", handleArrowKey);
+    return () => {
+      document.removeEventListener("keydown", handleArrowKey);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stepValue]);
+
   return (
     <>
       <div>
-        <p>Counter</p>
-        <p>Current Count: {count}</p>
+        <div>
+          <p>Counter</p>
+          <p>Current Count: {count}</p>
+        </div>
+        <div>
+          <button onClick={() => changeCount("decrease")}>Decrement</button>
+          <button onClick={() => changeCount("increase")}>Increment</button>
+          <button onClick={reset}>Reset</button>
+        </div>
+        <p>step value: </p>
+        <input
+          type="number"
+          value={stepValue}
+          onChange={changeStepValue}
+          min="1"
+        />
+        <p>Loading...</p>
+        <div>
+          Count History:
+          <ul>{historyList()}</ul>
+        </div>
+        <footer>
+          <p>Use ArrowUp to increment and ArrowDown to decrement</p>
+        </footer>
       </div>
-      <div>
-        <button onClick={() => changeCount("decrease")}>Decrement</button>
-        <button onClick={() => changeCount("increase")}>Increment</button>
-        <button onClick={reset}>Reset</button>
-      </div>
-      <p>step value: </p>
-      <input
-        type="number"
-        value={stepValue}
-        onChange={changeStepValue}
-        min="1"
-      />
-      <p>Loading...</p>
-      <div>
-        Count History:
-        <ul>{historyList()}</ul>
-      </div>
-      <footer>
-        <p>Use ArrowUp to increment and ArrowDown to decrement</p>
-      </footer>
     </>
   );
 }
