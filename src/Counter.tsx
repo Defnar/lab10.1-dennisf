@@ -7,11 +7,12 @@ export default function Counter() {
     Number(localStorage.getItem("count")) || 0
   );
 
-  const [history, setHistory] = useState<number[]>([]);
+  const [history, setHistory] = useState<number[]>([count]);
 
   const [stepValue, setStepValue] = useState<number>(1);
 
   const [isSaving, setIsSaving] = useState<boolean>(false);
+  const [loadPage, setLoadPage] = useState<boolean>(true);
 
   //change the count
   const changeCount = (stepDirection: StepDirection): void => {
@@ -34,8 +35,15 @@ export default function Counter() {
 
   //update history
   useEffect(() => {
-    setHistory((history) => [...history, count]);
+    if (history[history.length - 1] != count && !loadPage)
+      setHistory((history) => [...history, count]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [count]);
+
+
+  useEffect(() => {
+    setLoadPage(false);
+  }, [])
 
   //save to local storage
   useEffect(() => {
@@ -52,16 +60,17 @@ export default function Counter() {
 
   //history list
   const historyList = () => {
-    return history.map((item) => <li>{item}</li>);
+    return history.map((item, i) => <li key={i}>{item}</li>);
   };
 
-  //rest page
+  //rest page..ternary operator creates [0] if count is already 0
   const reset = () => {
-    setHistory([]);
     setCount(0);
+    setHistory((count===0)? [0]:[]);
   };
 
-  const preventArrowKey = (e: KeyboardEvent) => {
+  //prevent arrow keys from editting step input field
+  const preventArrowKey = (e: React.KeyboardEvent) => {
     if (e.key === "ArrowUp" || e.key === "ArrowDown") e.preventDefault();
   };
 
