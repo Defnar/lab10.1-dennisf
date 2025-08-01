@@ -39,6 +39,12 @@ export default function Counter() {
 
   }, [count]);
 
+
+  //history list
+  const historyList = () => {
+    return history.map(item => <li key={item}>{item}</li>)
+  }
+
   return (
     <>
       <div>
@@ -55,7 +61,11 @@ export default function Counter() {
         <p>Loading...</p>
       <div>
         Count History:
+        <ul>
+            {historyList()}
+        </ul>
       </div>
+      <footer><p>Use ArrowUp to increment and ArrowDown to decrement</p></footer>
     </>
   );
 }
