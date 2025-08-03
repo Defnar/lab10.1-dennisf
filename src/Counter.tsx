@@ -30,20 +30,20 @@ export default function Counter() {
   const changeStepValue = (
     event: React.ChangeEvent<HTMLInputElement>
   ): void => {
-    setStepValue(Number(event.target.value));
+    const value = (Number(event.target.value) < 1)? 1 : Number(event.target.value);
+    setStepValue(value);
   };
 
   //update history
   useEffect(() => {
     if (history[history.length - 1] != count && !loadPage)
       setHistory((history) => [...history, count]);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [count]);
-
 
   useEffect(() => {
     setLoadPage(false);
-  }, [])
+  }, []);
 
   //save to local storage
   useEffect(() => {
@@ -66,7 +66,7 @@ export default function Counter() {
   //rest page..ternary operator creates [0] if count is already 0
   const reset = () => {
     setCount(0);
-    setHistory((count===0)? [0]:[]);
+    setHistory(count === 0 ? [0] : []);
   };
 
   //prevent arrow keys from editting step input field
@@ -90,24 +90,44 @@ export default function Counter() {
 
   return (
     <>
-      <div>
-        <div>
-          <p>Counter</p>
-          <p>Current Count: {count}</p>
+      <div className="flex flex-col items-center border border-solid rounded-md border-gray-400 p-4">
+        <div className="flex flex-col items-center gap-5 mb-3">
+          <h1>Counter</h1>
+          <h2 className="font-semibold text-3xl">
+            Current Count: <span className="font-bold">{count}</span>
+          </h2>
         </div>
-        <div>
-          <button onClick={() => changeCount("decrease")}>Decrement</button>
-          <button onClick={() => changeCount("increase")}>Increment</button>
-          <button onClick={reset}>Reset</button>
+        <div className="flex gap-10">
+          <button
+            className="shadow-md w-25 rounded-md bg-red-100"
+            onClick={() => changeCount("decrease")}
+          >
+            Decrement
+          </button>
+          <button
+            className="shadow-md w-25 rounded-md bg-green-100"
+            onClick={() => changeCount("increase")}
+          >
+            Increment
+          </button>
+          <button
+            className="shadow-md w-25 rounded-md bg-red-600 text-white"
+            onClick={reset}
+          >
+            Reset
+          </button>
         </div>
-        <p>step value: </p>
-        <input
-          type="number"
-          value={stepValue}
-          onKeyDown={preventArrowKey}
-          onChange={changeStepValue}
-          min="1"
-        />
+        <div className="flex flex-row mt-5">
+          <p>step value: </p>
+          <input
+          className="w-12 text-center"
+            type="number"
+            value={Number(stepValue)}
+            onKeyDown={preventArrowKey}
+            onChange={changeStepValue}
+            min={1}
+          />
+        </div>
         {isSaving ? <p>saving to local storage</p> : <p>Changes saved.</p>}
         <div>
           Count History:
