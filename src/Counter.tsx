@@ -30,7 +30,8 @@ export default function Counter() {
   const changeStepValue = (
     event: React.ChangeEvent<HTMLInputElement>
   ): void => {
-    const value = (Number(event.target.value) < 1)? 1 : Number(event.target.value);
+    const value =
+      Number(event.target.value) < 1 ? 1 : Number(event.target.value);
     setStepValue(value);
   };
 
@@ -60,7 +61,7 @@ export default function Counter() {
 
   //history list
   const historyList = () => {
-    return history.map((item, i) => <li key={i}>{item}</li>);
+    return history.map((item, i) => <li key={i} className="border-t border-gray-200">{item}</li>);
   };
 
   //rest page..ternary operator creates [0] if count is already 0
@@ -88,24 +89,23 @@ export default function Counter() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stepValue]);
 
+
   return (
     <>
-      <div className="flex flex-col items-center border border-solid rounded-md border-gray-400 p-4">
-        <div className="flex flex-col items-center gap-5 mb-3">
-          <h1>Counter</h1>
-          <h2 className="font-semibold text-3xl">
-            Current Count: <span className="font-bold">{count}</span>
-          </h2>
-        </div>
+      <div className="flex flex-col items-center gap-5 border border-solid rounded-md border-gray-400 p-4">
+        <h1>Counter</h1>
+        <h2 className="font-semibold text-3xl">
+          Current Count: <span className="font-bold">{count}</span>
+        </h2>
         <div className="flex gap-10">
           <button
-            className="shadow-md w-25 rounded-md bg-red-100"
+            className="shadow-md w-25 rounded-md bg-red-100 dark:bg-red-800"
             onClick={() => changeCount("decrease")}
           >
             Decrement
           </button>
           <button
-            className="shadow-md w-25 rounded-md bg-green-100"
+            className="shadow-md w-25 rounded-md bg-green-100 dark:bg-green-800"
             onClick={() => changeCount("increase")}
           >
             Increment
@@ -117,10 +117,10 @@ export default function Counter() {
             Reset
           </button>
         </div>
-        <div className="flex flex-row mt-5">
+        <div className="flex flex-row">
           <p>step value: </p>
           <input
-          className="w-12 text-center"
+            className="w-12 text-center"
             type="number"
             value={Number(stepValue)}
             onKeyDown={preventArrowKey}
@@ -128,10 +128,10 @@ export default function Counter() {
             min={1}
           />
         </div>
-        {isSaving ? <p>saving to local storage</p> : <p>Changes saved.</p>}
-        <div>
+        {isSaving ? <p className="italic">saving to local storage...</p> : <p className="italic">Changes saved.</p>}
+        <div className="self-start w-full leading-8">
           Count History:
-          <ul>{historyList()}</ul>
+          <ul className="h-50 overflow-auto">{historyList()}</ul>
         </div>
         <footer>
           <p>Use ArrowUp to increment and ArrowDown to decrement</p>
